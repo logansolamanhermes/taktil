@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img">
 <rect width="1600" height="700" fill="#EDE6D6"/>
-<text x="64" y="52" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2.5" fill="#E34234">FIG 09.1 — CO-BRAND LOCKUP</text>
+<text x="64" y="52" font-family="'Archivo', 'Helvetica Neue', Arial, sans-serif" font-size="15" letter-spacing="2" fill="#1A1A1A" font-weight="800">FIG 09.1 — CO-BRAND LOCKUP</text>
 <text x="64" y="120" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1.5" fill="#1A1A1A" text-anchor="start" font-weight="400">CORRECT — HORIZONTAL</text>
 <rect x="79" y="154" width="72" height="72" fill="#E34234"/><rect x="97" y="172" width="36" height="36" fill="#1A1A1A"/>
 <text textLength="300" lengthAdjust="spacingAndGlyphs" x="200" y="222" font-family="Archivo, 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif" font-size="96" letter-spacing="-3" fill="#1A1A1A" text-anchor="start" font-weight="700">TAKTIL</text>
@@ -24,4 +24,5 @@
 <line x1="880" y1="400" x2="1536" y2="580" stroke="#E34234" stroke-width="4"/>
 <text x="900" y="620" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1.5" fill="#E34234" text-anchor="start" font-weight="400">PROHIBITED — EQUAL SIZING</text>
 <text x="64" y="680" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5" fill="#6E6A60" text-anchor="start" font-weight="400">MIN. WIDTH 120 PX DIGITAL / 40 MM PRINT · CLEAR SPACE 1 PORTAL-HEIGHT AROUND COMPOSITE</text>
+<rect x="14" y="14" width="1572" height="672" fill="none" stroke="#1A1A1A" stroke-width="3"/><rect x="24" y="24" width="1552" height="652" fill="none" stroke="#1A1A1A" stroke-width="1"/><rect x="1534" y="28" width="36" height="36" fill="#E34234"/><text x="1552" y="53" font-family="'Noto Sans JP', sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">検</text><text x="1560" y="350" font-family="'Noto Sans JP', sans-serif" font-size="15" letter-spacing="6" fill="#E34234" text-anchor="middle" transform="rotate(90 1560 350)">挽き ・ 触覚 ・ MILLED</text>
 </svg>

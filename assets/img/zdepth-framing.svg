@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
 <rect width="1600" height="900" fill="#EDE6D6"/>
-<text x="64" y="52" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2.5" fill="#E34234">FIG 06.2 — Z-DEPTH FRAMING · THREE PLANES</text>
+<text x="64" y="52" font-family="'Archivo', 'Helvetica Neue', Arial, sans-serif" font-size="15" letter-spacing="2" fill="#1A1A1A" font-weight="800">FIG 06.2 — Z-DEPTH FRAMING · THREE PLANES</text>
 <path d="M64 300 L400 240 L700 290 L1000 230 L1300 285 L1536 250 L1536 900 L64 900 Z" fill="#E9E6DC"/>
 <path d="M64 300 L400 240 L700 290 L1000 230 L1300 285 L1536 250" fill="none" stroke="#1A1A1A" stroke-width="2"/>
 <text x="1536" y="280" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5" fill="#6E6A60" text-anchor="end" font-weight="400">BACKGROUND: RIDGE + GROUND SKY</text>
@@ -16,4 +16,5 @@
 <text x="64" y="760" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5" fill="#EDE6D6" text-anchor="start" font-weight="400">FOREGROUND — RIDGE, OUT OF FOCUS</text>
 <text x="64" y="790" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5" fill="#EDE6D6" text-anchor="start" font-weight="400">FOREGROUND ≥ 18% OF FRAME</text>
 <text x="64" y="880" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5" fill="#6E6A60" text-anchor="start" font-weight="400">PORTAL APPLIED IN-CAMERA AS FRAMING REFERENCE, REPLACED IN POST AT 0.5X OFFSET</text>
+<rect x="14" y="14" width="1572" height="872" fill="none" stroke="#1A1A1A" stroke-width="3"/><rect x="24" y="24" width="1552" height="852" fill="none" stroke="#1A1A1A" stroke-width="1"/><rect x="1534" y="28" width="36" height="36" fill="#E34234"/><text x="1552" y="53" font-family="'Noto Sans JP', sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">検</text><text x="1560" y="450" font-family="'Noto Sans JP', sans-serif" font-size="15" letter-spacing="6" fill="#E34234" text-anchor="middle" transform="rotate(90 1560 450)">挽き ・ 触覚 ・ MILLED</text>
 </svg>

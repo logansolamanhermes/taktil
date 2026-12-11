@@ -35,6 +35,8 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+JP_GROUP = {'System Architecture': '体系', 'Doctrine': '教義', 'Visual System': '視覚', 'Art Direction': '美術', 'Production': '製造', 'Venture Builder': '事業', 'Launch Package': '事業'}
+
 PAGES = [
     ("index", "00", "Overview & Contents", "System Architecture"),
     ("01-brand-mission", "01", "Brand Mission & Behavior", "Doctrine"),
@@ -46,12 +48,15 @@ PAGES = [
     ("07-motion-broadcast", "07", "Motion & Broadcast", "Art Direction"),
     ("08-apparel-labeling", "08", "Apparel & Labeling", "Production"),
     ("09-digital-social", "09", "Digital, Social & Co-Branding", "Production"),
+    ("10-factory-sourcing", "10", "Module 2 · Factory Sourcing Matrix", "Venture Builder"),
+    ("11-launch-budget", "11", "Module 3 · Launch Budget & Projection", "Venture Builder"),
+    ("12-gtm-roadmap", "12", "Module 4 · Go-To-Market Roadmap", "Venture Builder"),
 ]
 
 CFG = {
     "title": "TAKTIL® Brand Identity Guidelines",
     "mantra": "MILLED.",
-    "version": "SYSTEM v1.0",
+    "version": "SYSTEM v2.0",
     "copyright": "2026 TAKTIL®. All geometry reserved.",
     "editBase": "https://github.com/logansolamanhermes/taktil/edit/main/content/",
     "feedback": "https://github.com/logansolamanhermes/taktil/issues/new?labels=feedback",
@@ -291,13 +296,16 @@ def render_page(slug, num, title, group, cfg, search_json):
         p_at = article.find("<p>", h1_end)
         if p_at != -1:
             article = article[:p_at] + '<p class="lede">' + article[p_at + 3:]
-    h1_text = _strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", article, flags=re.S).group(1))
+    # NOTE (11 Dec 2026): H1/TOC text comes out of md_to_html already entity-escaped
+    # (e.g. "&" -> "&amp;"), so unescape BEFORE _html.escape re-escapes it downstream,
+    # otherwise titles/crumbs render as "&amp;amp;" (double-escape bug found live 11 Dec 2026).
+    h1_text = _html.unescape(_strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", article, flags=re.S).group(1)))
     page_title = h1_text or meta.get("title", title)
 
     # TOC from h2/h3.
     toc_items = []
     for hm in re.finditer(r'<h([23]) id="([^"]+)">(.*?)</h[23]>', article, flags=re.S):
-        lvl, hid, inner = hm.group(1), hm.group(2), _strip_tags(hm.group(3))
+        lvl, hid, inner = hm.group(1), hm.group(2), _html.unescape(_strip_tags(hm.group(3)))
         toc_items.append(
             f'<li class="lvl{lvl}"><a href="#{hid}">{_html.escape(inner)}</a></li>'
         )
@@ -321,7 +329,7 @@ def render_page(slug, num, title, group, cfg, search_json):
             + f'><span class="num">{it["num"]}</span><span>{_html.escape(it["title"])}</span></a></li>'
             for it in groups[g]
         )
-        nav_html += f'<div class="navgroup"><div class="grouplabel">{_html.escape(g)}</div><ul class="navlist">{lis}</ul></div>'
+        nav_html += f'<div class="navgroup"><div class="grouplabel">{_html.escape(g)}<span class="jp">{JP_GROUP.get(g, "")}</span></div><ul class="navlist">{lis}</ul></div>'
 
     top_html = "".join(
         f'<a href="{l["href"]}"'
@@ -381,17 +389,41 @@ def render_page(slug, num, title, group, cfg, search_json):
 <body data-root="" data-page="{slug}" data-title="{_html.escape(title)}">
 <a class="skip" href="#article">Skip to content</a>
 
+<div class="vrail" aria-hidden="true"><span class="vtext">触覚 — 挽き — 触覚</span><span class="vstamp"></span><span class="vsub">TAKTIL · MILLED · 02</span></div>
+
 <header class="masthead">
   <button class="burger" id="burger" aria-label="Open navigation"></button>
-  <a class="brand" id="brand" href="index.html"><span class="stampportal" aria-hidden="true"></span><span>TAKTIL<span class="reg">®</span></span><span class="mantra">| MILLED.</span></a>
+  <a class="brand" id="brand" href="index.html"><span class="stampportal" aria-hidden="true"></span><span>TAKTIL<span class="reg">®</span></span><span class="mantra"><span class="jp">挽き</span> | MILLED.</span></a>
   <nav class="top" id="topnav" aria-label="Primary">{top_html}</nav>
   <button class="searchbtn" id="searchbtn" aria-label="Search documentation">
     <span>Search guidelines…</span><kbd>CTRL K</kbd>
   </button>
   <div id="socials" style="display:flex;gap:2px">{soc_html}</div>
+
 </header>
 
 <div class="shell">
+      <nav class="toc" id="toc" aria-label="On this page">
+        <div class="toclabel">On this page</div>
+        <ol id="toclist">{toc_html}</ol>
+      <div class="tocfoot" id="tocfoot">
+        <a href="https://github.com/logansolamanhermes/taktil/issues/new?labels=feedback" target="_blank" rel="noopener">Question? Give us feedback →</a>
+        <a href="https://github.com/logansolamanhermes/taktil/blob/main/ASSETS.md" target="_blank" rel="noopener">Artwork register ↗</a>
+        <a href="https://github.com/logansolamanhermes/taktil" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+    </nav>
+      </nav>
+  <main class="main">
+    <div class="col">
+      <article class="article" id="article">
+      <div class="crumbs" id="crumbs">{crumbs}</div>
+{article}
+      </article>
+      <div class="pager" id="pager">{pager}</div>
+      <div class="pagefoot" id="pagefoot">{foot}</div>
+    </div>
+  </main>
+
   <aside class="sidebar" id="sidebar" aria-label="Guidelines navigation">
     <div id="navlist">{nav_html}</div>
     <div class="sys">
@@ -405,27 +437,6 @@ def render_page(slug, num, title, group, cfg, search_json):
       </span>
     </div>
   </aside>
-
-  <main class="main">
-    <div class="col">
-      <div class="crumbs" id="crumbs">{crumbs}</div>
-      <article class="article" id="article">
-{article}
-      </article>
-      <div class="pager" id="pager">{pager}</div>
-      <div class="pagefoot" id="pagefoot">{foot}</div>
-    </div>
-
-    <nav class="toc" id="toc" aria-label="On this page">
-      <div class="toclabel">On this page</div>
-      <ol id="toclist">{toc_html}</ol>
-      <div class="tocfoot" id="tocfoot">
-        <a href="https://github.com/logansolamanhermes/taktil/issues/new?labels=feedback" target="_blank" rel="noopener">Question? Give us feedback →</a>
-        <a href="https://github.com/logansolamanhermes/taktil/blob/main/ASSETS.md" target="_blank" rel="noopener">Artwork register ↗</a>
-        <a href="https://github.com/logansolamanhermes/taktil" target="_blank" rel="noopener">Repository ↗</a>
-      </div>
-    </nav>
-  </main>
 </div>
 
 <div class="searchwrap" id="searchwrap" data-open="false" role="dialog" aria-modal="true" aria-label="Search guidelines">

@@ -1,7 +1,7 @@
 {
   "title": "TAKTIL® Brand Identity Guidelines",
   "mantra": "MILLED.",
-  "version": "SYSTEM v1.0",
+  "version": "SYSTEM v2.0",
   "copyright": "2026 TAKTIL®. All geometry reserved.",
   "editBase": "https://github.com/logansolamanhermes/taktil/edit/main/content/",
   "feedback": "https://github.com/logansolamanhermes/taktil/issues/new?labels=feedback",
@@ -100,21 +100,21 @@
     },
     {
       "num": "10",
-      "title": "Factory Sourcing Matrix",
+      "title": "Module 2 · Factory Sourcing Matrix",
       "slug": "10-factory-sourcing",
       "href": "10-factory-sourcing.html",
       "group": "Venture Builder"
     },
     {
       "num": "11",
-      "title": "Launch Budget & Financial Projection",
+      "title": "Module 3 · Launch Budget & Projection",
       "slug": "11-launch-budget",
       "href": "11-launch-budget.html",
       "group": "Venture Builder"
     },
     {
       "num": "12",
-      "title": "Go-To-Market Roadmap",
+      "title": "Module 4 · Go-To-Market Roadmap",
       "slug": "12-gtm-roadmap",
       "href": "12-gtm-roadmap.html",
       "group": "Venture Builder"
